@@ -1,160 +1,225 @@
-# PromoLocal AI — AI-Powered Localized Promotion Drafting Platform
+# PromoLocal AI
+### AI-Powered Localized Promotion Drafting
 
-**Academic Case Study No. 197:** *AI-Powered Localized Promotion Drafting*  
-**Subject:** AI and Prompt Engineering (School of Future Tech, ITM Skills University)
-
-PromoLocal AI is a full-stack retail-technology web application that generates localized promotional drafts for individual retail branches (English, Hindi, Marathi across WhatsApp, Instagram, SMS, and Email) while strictly preserving approved offer terms, running deterministic + AI-assisted validation against source database records, and enforcing branch-scoped manager approval before publishing.
-
----
-
-## Key Capabilities & Case Study Deliverables
-
-1. **Promotion Drafting Workflow (`Draft → Validation → Pending Approval → Approved / Rejected → Published`)**
-   - Visual workflow diagram embedded in Dashboard and Settings.
-   - Server-enforced state transitions preventing unvalidated, expired, or unapproved drafts from being published.
-2. **Localization Prompt with Strict Offer-Preservation Rules (`v1.2.0`)**
-   - Versioned system & user prompt templates stored in MongoDB (`PromptVersion`).
-   - 13 explicit offer-preservation principles and prompt-injection isolation treating Creator Notes as untrusted user input.
-   - Real backend LLM integration supporting Google Gemini (`GEMINI_API_KEY`) and OpenAI (`OPENAI_API_KEY`) structured JSON output, with a clearly labeled **Demonstration Mode** when no API key is configured.
-3. **Sample Branch Offers & Generated Drafts (Mumbai & Pune Demonstration Data)**
-   - Three fictional retail branches (`BR-MUM-01`, `BR-MUM-02`, `BR-PUN-01`).
-   - Approved active, upcoming, and expired offers (`OFF-2026-101` through `OFF-2026-104`, plus expired `OFF-2026-099`).
-   - Pre-seeded localized drafts across Hindi/WhatsApp, Marathi/Instagram, English/Email, plus a negative validation showcase (`CMP-NEG-004`).
-4. **12-Point Offer Validation & Approval Checklist**
-   - Deterministic server-side verification for original price, discount percentage, promotional price, start/expiration dates, exclusions, stock conditions, branch restrictions, forbidden scarcity claims, invented promo codes, and Campaign/Branch IDs.
-   - AI-assisted (or clearly labeled heuristic demonstration) review for translation accuracy and unsupported claims.
+**Case Study No.: 197**  
+**Subject:** AI Tools & Prompt Engineering  
+**Course:** B.Tech – Computer Science and Engineering
 
 ---
 
-## Project Folder Structure
+## 🌐 Live Application
+
+**Live Website:** [Add your Vercel Deployment URL Here](ADD_YOUR_VERCEL_URL_HERE)
+
+**GitHub Repository:** [Add Your Repository URL Here](ADD_YOUR_GITHUB_REPOSITORY_URL_HERE)
+
+---
+
+## 📌 Project Overview
+
+PromoLocal AI is an AI-powered localized promotion drafting platform designed for retail businesses operating across multiple branches.
+
+Businesses often run the same promotional offers across different locations, but their promotional content needs to be adapted according to local audiences, languages, and branch requirements.
+
+PromoLocal AI aims to simplify this process by helping promotion creators generate branch-specific promotional drafts while preserving approved commercial terms such as product prices, discounts, offer validity, and conditions.
+
+The platform also incorporates content validation and a manager approval workflow to support accuracy and consistency before promotional content is used.
+
+## 🎯 Project Objectives
+
+- Simplify the creation of localized promotional content.
+- Support promotions for multiple retail branches.
+- Adapt promotional drafts to different languages and target audiences.
+- Preserve original offer details and commercial conditions.
+- Validate promotional content before approval.
+- Provide a structured review and approval workflow.
+- Maintain organized records of promotional activities.
+
+## ✨ Key Features
+
+### 1. Dashboard
+Provides an overview of promotional activities, promotion statuses, and relevant performance information through dashboard cards and visualizations.
+
+### 2. Promotion Creation
+Allows promotion creators to prepare localized promotional drafts by selecting relevant offers, branches, languages, and target audiences.
+
+### 3. Promotion Library
+Provides a centralized space to view and manage promotional drafts and previously created promotions.
+
+### 4. Branch Management
+Supports the management of branch-related information for businesses operating across multiple locations.
+
+### 5. Offer Management
+Organizes promotional offers and their relevant details, including discounts, prices, validity, and conditions.
+
+### 6. Approval Center
+Provides a review interface where branch managers can examine submitted promotional drafts and make approval decisions.
+
+### 7. Validation History
+Maintains a view of promotional validation results and identified issues.
+
+### 8. Settings
+Provides access to application configuration and available system settings.
+
+## 👥 User Roles
+
+The platform is designed around different responsibilities within a retail organization.
+
+| Role | Responsibility |
+|---|---|
+| Promotion Creator | Prepares and submits localized promotional drafts. |
+| Branch Manager (Mumbai) | Reviews promotions associated with the Mumbai branch. |
+| Branch Manager (Pune) | Reviews promotions associated with the Pune branch. |
+| Administrator | Oversees platform-level management and configuration. |
+
+Role-specific access and available actions depend on the application's implemented permissions.
+
+## 🔄 Project Workflow
+
+1. **Promotion Selection** – The promotion creator selects the required offer and branch.
+2. **Localization** – The creator selects the language and target audience.
+3. **Draft Generation** – The system prepares a localized promotional draft.
+4. **Content Validation** – Important offer details and commercial terms are checked.
+5. **Manager Review** – The relevant branch manager reviews the submitted draft.
+6. **Approval Decision** – The manager approves or rejects the promotion.
+7. **Promotion Records** – The promotion status and related information can be reviewed through the platform.
+
+## 🛠️ Technology Stack
+
+The project uses a modern web application architecture.
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite |
+| Backend | Node.js, TypeScript |
+| API Communication | REST API |
+| Database Integration | MongoDB, Mongoose |
+| Development Environment | Visual Studio Code |
+| Version Control | Git & GitHub |
+| Frontend Deployment | Vercel |
+
+*The exact libraries and supporting technologies can be updated to match the final project dependencies.*
+
+## 🏗️ Application Structure
+
+The project is organized into separate frontend and backend applications.
 
 ```text
-AI MAJOR PROJECT/
-├── package.json
-├── README.md
-├── docs/
-│   └── Project_Report_Case_Study_197.md
+PromoLocal-AI/
+│
+├── client/
+│   └── Frontend application
+│
 ├── server/
-│   ├── package.json
-│   ├── tsconfig.json
-│   ├── .env.example
-│   └── src/
-│       ├── index.ts
-│       ├── config/
-│       │   ├── db.ts
-│       │   └── env.ts
-│       ├── middleware/
-│       │   └── auth.ts
-│       ├── models/
-│       │   ├── ApprovalRecord.ts
-│       │   ├── Branch.ts
-│       │   ├── Offer.ts
-│       │   ├── Promotion.ts
-│       │   ├── PromptVersion.ts
-│       │   ├── User.ts
-│       │   └── ValidationReport.ts
-│       ├── routes/
-│       │   ├── authRoutes.ts
-│       │   ├── branchRoutes.ts
-│       │   ├── dashboardRoutes.ts
-│       │   ├── offerRoutes.ts
-│       │   ├── promotionRoutes.ts
-│       │   ├── settingsRoutes.ts
-│       │   └── validationRoutes.ts
-│       ├── seed/
-│       │   └── seedData.ts
-│       ├── services/
-│       │   ├── aiService.ts
-│       │   ├── promptService.ts
-│       │   └── validationService.ts
-│       └── tests/
-│           └── workflow.test.ts
-└── client/
-    ├── package.json
-    ├── index.html
-    ├── tailwind.config.js
-    ├── vite.config.ts
-    └── src/
-        ├── App.tsx
-        ├── main.tsx
-        ├── index.css
-        ├── api/client.ts
-        ├── context/AuthContext.tsx
-        ├── types/index.ts
-        ├── components/
-        │   ├── Layout.tsx
-        │   ├── StatusBadge.tsx
-        │   ├── ValidationPanel.tsx
-        │   └── WorkflowDiagram.tsx
-        └── pages/
-            ├── ApprovalCenterPage.tsx
-            ├── BranchManagementPage.tsx
-            ├── CreatePromotionPage.tsx
-            ├── DashboardPage.tsx
-            ├── LoginPage.tsx
-            ├── OfferManagementPage.tsx
-            ├── PromotionLibraryPage.tsx
-            ├── SettingsPage.tsx
-            └── ValidationHistoryPage.tsx
+│   └── Backend application
+│
+├── package.json
+│
+└── README.md
 ```
 
----
+The frontend handles the user interface and interaction, while the backend handles API requests and server-side operations.
 
-## Environment Variables (`server/.env`)
+## ⚙️ Local Installation and Setup
 
-Copy `server/.env.example` to `server/.env`:
+Follow these steps to run the project locally.
 
-```env
-PORT=5001
-MONGODB_URI=mongodb://127.0.0.1:27017/promolocal_ai
-JWT_SECRET=replace-with-a-secure-random-secret-key
-CLIENT_ORIGIN=http://localhost:5173
+### Prerequisites
 
-# AI Integration (configure either Gemini or OpenAI; leave blank for clearly labeled Demonstration Mode)
-AI_PROVIDER=gemini
-GEMINI_API_KEY=
-GEMINI_MODEL=gemini-2.5-flash
-OPENAI_API_KEY=
-OPENAI_MODEL=gpt-4o-mini
+Make sure the following are installed:
+
+- Node.js
+- npm
+- MongoDB
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
+### 2. Navigate to the Project Folder
+
+```bash
+cd "AI MAJOR PROJECT"
+```
+
+Use the actual folder name created after cloning if it differs.
+
+### 3. Install Dependencies
+
+Install the root, frontend, and backend dependencies using the package files available in the project.
+
+```bash
+npm install
+npm --prefix client install
+npm --prefix server install
+```
+
+### 4. Start MongoDB
+
+Ensure that your local MongoDB server is running and accessible using the database connection configured by the application.
+
+### 5. Start the Application
+
+```bash
+npm run dev
+```
+
+The development setup starts the frontend and backend applications.
+
+The frontend is available at:
+
+```text
+http://localhost:5173
+```
+
+## 🔐 Demo User Accounts
+
+The login interface provides demo access for different user roles:
+
+| User Role | Demo Email |
+|---|---|
+| Promotion Creator | creator@promolocal.in |
+| Branch Manager (Mumbai) | manager.mumbai@promolocal.in |
+| Branch Manager (Pune) | manager.pune@promolocal.in |
+| Administrator | admin@promolocal.in |
+
+Use the Demo Access dropdown on the login page to select an available demo account.
+
+*Use the credentials configured in the running application.*
+
+## 💡 Problem Statement
+
+Retail businesses with multiple branches often face challenges in creating consistent promotional content that is also relevant to local markets.
+
+Manually adapting promotional messages for different branches, languages, and audiences can increase effort and create inconsistencies in important offer details.
+
+PromoLocal AI addresses this challenge by providing a structured platform for localized promotion drafting, content validation, and manager review.
+
+## 🚀 Future Scope
+
+Potential future enhancements include:
+
+- Integration with advanced generative AI models.
+- Additional Indian and regional language support.
+- More detailed promotional analytics.
+- Integration with WhatsApp and social-media publishing platforms.
+- Advanced role-based access controls.
+- Automated notifications for pending approvals.
+- More extensive validation and reporting capabilities.
+
+## 🎓 Academic Information
+
+**Project:** PromoLocal AI – AI-Powered Localized Promotion Drafting  
+**Case Study:** 197  
+**Subject:** AI Tools & Prompt Engineering  
+**Program:** B.Tech – Computer Science and Engineering
+
 ---
 
-## Database Setup & Running the Application
-
-1. **Install dependencies:**
-   ```bash
-   npm install && npm --prefix server install && npm --prefix client install
-   ```
-
-2. **Start MongoDB locally** (for example using Homebrew `mongod`):
-   ```bash
-   mkdir -p data/db
-   mongod --dbpath ./data/db --port 27017
-   ```
-
-3. **Seed sample demonstration data** (also runs automatically on server startup if the database is empty):
-   ```bash
-   npm run seed
-   ```
-
-4. **Start both Backend API (`5001`) and Frontend (`5173`):**
-   ```bash
-   npm run dev
-   ```
-
-5. **Run end-to-end & negative validation tests:**
-   ```bash
-   npm run test
-   ```
-
----
-
-## Sample Demonstration Login Credentials
-
-| Role | Name | Email | Password | Branch Scope |
-| :--- | :--- | :--- | :--- | :--- |
-| Administrator | Ananya Deshmukh | `admin@promolocal.in` | `Admin@123` | All Branches (Setup & Publishing) |
-| Promotion Creator | Rohan Kulkarni | `creator@promolocal.in` | `Creator@123` | All Branches (Draft, Validate, Submit) |
-| Branch Manager (Mumbai) | Vikramaditya Joshi | `manager.mumbai@promolocal.in` | `Manager@123` | `BR-MUM-01`, `BR-MUM-02` |
-| Branch Manager (Pune) | Sneha Patwardhan | `manager.pune@promolocal.in` | `Manager@123` | `BR-PUN-01` |
+<p align="center">
+  <b>PromoLocal AI</b><br>
+  Smarter Promotions. Every Local Market.
+</p>
