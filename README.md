@@ -5,13 +5,6 @@
 **Subject:** AI Tools & Prompt Engineering  
 **Course:** B.Tech – Computer Science and Engineering
 
----
-
-## 🌐 Live Application
-
-**Live Website:** [Add your Vercel Deployment URL Here](ADD_YOUR_VERCEL_URL_HERE)
-
-**GitHub Repository:** [Add Your Repository URL Here](ADD_YOUR_GITHUB_REPOSITORY_URL_HERE)
 
 ---
 
